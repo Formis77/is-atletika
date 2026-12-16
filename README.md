@@ -1,6 +1,6 @@
 # Atletické závody – informační systém
 
-Webová aplikace pro evidenci atletů, závodů a jejich výsledků v běžeckých disciplínách (100 m až 1500 m).
+Webová aplikace pro evidenci atletů, závodů a jejich výsledků v běžeckých disciplínách (100 m až 1500 m)
 
 ## Role
 
