@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block obsah %}
+<h1>Atleti</h1>
+
+<table>
+    <tr>
+        <th>Jméno</th>
+        <th>Rok narození</th>
+        <th>Pohlaví</th>
+        <th>Počet výsledků</th>
+    </tr>
+    {% for atlet in atleti %}
+    <tr>
+        <td><a href="{{ url_for('atlet', atlet_id=atlet['id']) }}">{{ atlet['jmeno'] }}</a></td>
+        <td>{{ atlet['rok_narozeni'] }}</td>
+        <td>{% if atlet['pohlavi'] == 'M' %}muž{% else %}žena{% endif %}</td>
+        <td>{{ atlet['pocet_vysledku'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Celkem atletů: {{ atleti | length }}</p>
+{% endblock %}

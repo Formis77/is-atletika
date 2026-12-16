@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulek %}{{ zavod['nazev'] }}{% endblock %}
+
+{% block obsah %}
+<h1>{{ zavod['nazev'] }}</h1>
+
+<dl>
+    <dt>Místo</dt> <dd>{{ zavod['misto'] }}</dd>
+    <dt>Datum</dt> <dd>{{ zavod['datum'] }}</dd>
+</dl>
+
+<h2>Výsledky</h2>
+{% if vysledky %}
+<table>
+    <tr><th>Disciplína</th><th>Atlet</th><th>Čas</th><th>Umístění</th></tr>
+    {% for v in vysledky %}
+    <tr>
+        <td>{{ v['disciplina'] }}</td>
+        <td><a href="{{ url_for('atlet', atlet_id=v['atlet_id']) }}">{{ v['jmeno'] }}</a></td>
+        <td>{{ v['cas_setiny'] | cas }}</td>
+        <td>{% if v['umisteni'] %}{{ v['umisteni'] }}.{% else %}–{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Ze závodu zatím nejsou žádné výsledky.</p>
+{% endif %}
+
+<p><a href="{{ url_for('zavody') }}">← zpět na závody</a></p>
+{% endblock %}

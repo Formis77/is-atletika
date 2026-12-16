@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulek %}Atletické závody{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <strong>Atletické závody</strong>
+        <nav>
+            <a href="{{ url_for('index') }}">Atleti</a>
+            <a href="{{ url_for('zavody') }}">Závody</a>
+        </nav>
+    </header>
+    <main>
+        {% block obsah %}{% endblock %}
+    </main>
+</body>
+</html>

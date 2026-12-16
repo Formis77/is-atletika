@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block titulek %}Závody{% endblock %}
+
+{% block obsah %}
+<h1>Závody</h1>
+
+<table>
+    <tr><th>Datum</th><th>Název</th><th>Místo</th><th>Počet výsledků</th></tr>
+    {% for z in zavody %}
+    <tr>
+        <td>{{ z['datum'] }}</td>
+        <td><a href="{{ url_for('zavod', zavod_id=z['id']) }}">{{ z['nazev'] }}</a></td>
+        <td>{{ z['misto'] }}</td>
+        <td>{{ z['pocet_vysledku'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
