@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 DATABAZE = Path(__file__).parent / "databaze.db"
@@ -107,6 +107,27 @@ def zavod(zavod_id):
     ).fetchall()
     db.close()
     return render_template("zavod.html", zavod=zavod, vysledky=vysledky)
+
+@app.route("/atlet/novy", methods=["GET", "POST"])
+def atlet_novy():
+    chyba = None
+    if request.method == "POST":
+        jmeno = request.form["jmeno"]
+        rok = request.form["rok_narozeni"]
+        pohlavi = request.form["pohlavi"]
+        db = get_db()
+        try:
+            db.execute(
+                "INSERT INTO atleti (jmeno, rok_narozeni, pohlavi) VALUES (?, ?, ?)",
+                (jmeno, rok, pohlavi),
+            )
+            db.commit()
+            db.close()
+            return redirect(url_for("index"))
+        except sqlite3.IntegrityError:
+            db.close()
+            chyba = "Neplatne udaje"
+    return render_template("atlet_novy.html", chyba=chyba)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block titulek %}Nový atlet{% endblock %}
+
+{% block obsah %}
+<h1>Nový atlet</h1>
+
+{% if chyba %}<p class="chyba">{{ chyba }}</p>{% endif %}
+
+<form method="post">
+    <p><label>Jmeno<br><input name="jmeno" required></label></p>
+    <p><label>Rok narozeni<br><input name="rok_narozeni" type="number" required></label></p>
+    <p><label>Pohlavi<br>
+        <select name="pohlavi">
+            <option value="M">muz</option>
+            <option value="Z">zena</option>
+        </select>
+    </label></p>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
